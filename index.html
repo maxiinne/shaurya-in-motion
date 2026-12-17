@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shaurya — Motion Designer</title>
+<meta name="claude:search" content="An editorial, fashion-magazine style portfolio website for a motion designer, in bold red and cream with towering Didone headlines and a sweeping calligraphy script. Visitors watch looping film previews, drag polaroids around, scroll a sideways film gallery and open films with sound in a viewer. Similar to a couture or Showit-style creative studio site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Imperial+Script&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c41a2c;--deep:#8f0f1d;--cream:#f4ede3;--paper:#fbf7f1;--blush:#ead8cc;--ink:#1c0d0d;--serif:"Bodoni Moda",Didot,"Times New Roman",serif;--script:"Imperial Script","Snell Roundhand",cursive;--sans:Inter,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,44px)}
+.tag{font:500 12px/1.3 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.sc{font-family:var(--script);font-weight:400;letter-spacing:0}
+.dd{font-family:var(--serif);font-weight:500;letter-spacing:-.055em;font-optical-sizing:auto}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:inline-block}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:0 26px;border-radius:99px;background:var(--red);color:var(--cream);text-decoration:none;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;position:relative;overflow:hidden;isolation:isolate;transition:color .4s}
+.pill::before{content:"";position:absolute;inset:0;background:var(--ink);border-radius:inherit;transform:translateY(101%);transition:transform .5s cubic-bezier(.7,0,.2,1);z-index:-1}
+.pill:hover::before{transform:none}
+.pill.cr{background:var(--cream);color:var(--red)}.pill.cr::before{background:var(--ink)}.pill.cr:hover{color:var(--cream)}
+.pill.ol{background:transparent;box-shadow:inset 0 0 0 1px currentColor;color:var(--cream)}.pill.ol::before{background:var(--cream)}.pill.ol:hover{color:var(--red)}
+#grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:gr 1s steps(4) infinite}
+@keyframes gr{25%{transform:translate(-4%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-2%,-4%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="grain" aria-hidden="true"></div>
+
+<style>
+#intro{position:fixed;inset:0;z-index:100;background:var(--red);color:var(--cream);display:grid;place-items:center}
+#intro svg{width:min(78vw,760px);height:auto;overflow:visible}
+#intro svg text{font:400 150px var(--script);fill:transparent;stroke:var(--cream);stroke-width:1.2}
+#intro .ft{position:absolute;left:0;right:0;bottom:clamp(20px,5vh,44px);display:flex;justify-content:space-between;padding:0 clamp(18px,4vw,44px);align-items:flex-end}
+#intro .ft b{font:500 clamp(60px,10vw,140px)/.8 var(--serif);letter-spacing:-.06em}
+#cur{position:fixed;left:0;top:0;z-index:90;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--red);pointer-events:none;display:grid;place-items:center;mix-blend-mode:normal;transition:width .35s,height .35s,margin .35s,background .35s}
+#cur span{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cream);opacity:0;transition:opacity .2s}
+#cur.big{width:92px;height:92px;margin:-46px 0 0 -46px}#cur.big span{opacity:1}
+#cur.cream{background:var(--cream)}#cur.cream span{color:var(--red)}
+@media (hover:none){#cur{display:none}}
+</style>
+<div id="intro" aria-hidden="true">
+  <svg viewBox="0 0 640 230"><text id="introT" x="320" y="165" text-anchor="middle">Shaurya</text></svg>
+  <div class="ft"><span class="tag">Motion designer · Portfolio 2026</span><b><span id="pct">0</span></b></div>
+</div>
+<div id="cur"><span>Play</span></div>
+
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:60;padding:20px 0;color:var(--cream);transition:background .5s,padding .5s,color .5s}
+nav.on{background:color-mix(in srgb,var(--cream) 90%,transparent);backdrop-filter:blur(12px);padding:10px 0;color:var(--red)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+nav .lg{font:400 38px/1 var(--script);text-decoration:none}
+nav .r{display:flex;align-items:center;gap:14px}
+nav ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0 10px 0 0;padding:0}
+nav ul a{text-decoration:none;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:12px 0;position:relative}
+nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:6px;height:1px;background:currentColor;transition:right .4s}
+nav ul a:hover::after{right:0}
+#mb{width:46px;height:46px;display:grid;place-content:center;gap:6px}
+#mb i{display:block;width:26px;height:1.5px;background:currentColor;transition:transform .4s}
+nav.on .pill{background:var(--red);color:var(--cream)}
+@media(max-width:860px){nav ul,nav .pill{display:none}}
+#menu{position:fixed;inset:0;z-index:70;background:var(--red);color:var(--cream);clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;justify-content:center;padding:0 clamp(22px,6vw,90px)}
+#menu.op{clip-path:inset(0)}
+#menu a.m{display:block;text-decoration:none;font:500 clamp(54px,9vw,128px)/1 var(--serif);letter-spacing:-.055em;overflow:hidden;width:max-content;max-width:100%}
+#menu a.m span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+#menu.op a.m span{transform:none}
+#menu a.m em{font:400 .9em var(--script);font-style:normal;letter-spacing:0;margin-left:.1em}
+#menu a.m:hover{color:var(--ink)}
+#menu .x{position:absolute;top:20px;right:clamp(18px,4vw,44px);width:52px;height:52px;font-size:30px;color:var(--cream)}
+#menu .ct{position:absolute;bottom:30px;left:clamp(22px,6vw,90px);right:clamp(22px,6vw,90px);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+</style>
+<nav id="nav"><div class="wrap"><a class="lg" href="#top">Shaurya</a><div class="r"><ul><li><a href="#films">Films</a></li><li><a href="#stills">Stills</a></li><li><a href="#about">About</a></li><li><a href="#brands">Brands</a></li></ul><a class="pill cr mag" href="#contact">Let's talk</a><button id="mb" aria-label="Open menu"><i></i><i></i></button></div></div></nav>
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="x" id="mx" aria-label="Close menu">×</button>
+  <a class="m" href="#films"><span>Selected <em>films</em></span></a>
+  <a class="m" href="#stills"><span>Still <em>frames</em></span></a>
+  <a class="m" href="#about"><span>About <em>me</em></span></a>
+  <a class="m" href="#brands"><span>The <em>brands</em></span></a>
+  <a class="m" href="#contact"><span>Let's <em>talk</em></span></a>
+  <div class="ct"><span class="tag">+91 93353 83723</span><span class="tag">Noida, India</span></div>
+</div>
+
+<style>
+#top{position:relative;height:100svh;min-height:620px;background:var(--ink);color:var(--cream);overflow:hidden}
+#top .pn{position:absolute;top:0;bottom:0;overflow:hidden}
+#top .pn.a{left:0;width:50%}#top .pn.b{right:0;width:50%;border-left:1px solid rgba(244,237,227,.25)}
+#top .pn img,#top .pn video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#top .pn.a img{object-position:50% 30%;filter:contrast(1.08)}
+#top .pn.b video{opacity:0;transition:opacity 1.2s}#top .pn.b video.on{opacity:1}
+#top .pn::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(28,13,13,.35),transparent 30%,transparent 55%,rgba(28,13,13,.55))}
+#top .pn.b::before{content:"";position:absolute;inset:0;background:var(--red);mix-blend-mode:multiply;opacity:.38;z-index:1}
+#top .say{position:absolute;left:clamp(18px,4vw,44px);top:clamp(96px,14vh,140px);z-index:3;max-width:26ch}
+#top .say p{margin:0;font:500 13px/1.55 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+#top .loc{position:absolute;right:clamp(18px,4vw,44px);top:54%;z-index:3;text-align:right}
+#top .now{position:absolute;right:clamp(18px,4vw,44px);top:clamp(96px,14vh,140px);z-index:3;text-align:right}
+#top .now b{display:block;font:italic 500 clamp(18px,1.6vw,22px)/1.3 var(--serif);text-transform:none;letter-spacing:0;margin-top:6px;max-width:22ch;margin-left:auto}
+#top .now .dots{display:flex;gap:6px;justify-content:flex-end;margin-top:12px}
+#top .now .dots i{width:22px;height:2px;background:rgba(244,237,227,.35);overflow:hidden;position:relative}
+#top .now .dots i.on::after{content:"";position:absolute;inset:0;background:var(--cream);animation:fill 4.2s linear forwards}
+@keyframes fill{from{transform:translateX(-100%)}}
+#top h1{position:absolute;left:50%;bottom:0;transform:translate(-50%,30%);margin:0;z-index:4;font:400 clamp(150px,26vw,420px)/1 var(--script);white-space:nowrap;color:var(--cream);text-shadow:0 10px 40px rgba(0,0,0,.25)}
+#top h1 .ch{display:inline-block}
+#top .role{position:absolute;left:50%;bottom:clamp(20px,4vh,40px);transform:translateX(-50%);z-index:5;display:none}
+@media(max-width:820px){#top .pn.a{width:100%}#top .pn.b{display:none}#top .now{display:none}#top .loc{top:auto;bottom:30%}#top h1{font-size:40vw}}
+</style>
+<header id="top">
+  <div class="pn a"><img id="hImg" src="m/bw.jpg" alt="Portrait of Shaurya Pandey"></div>
+  <div class="pn b" id="reel"></div>
+  <div class="say"><p class="ln"><span>I make brands move —</span></p><p class="ln"><span>frame by frame,</span></p><p class="ln"><span>with intent.</span></p></div>
+  <div class="now tag"><span>Now playing</span><b id="nowT"></b><div class="dots" id="dots"></div></div>
+  <div class="loc tag">Motion designer<br>Based in Noida, India</div>
+  <h1 id="heroName" aria-label="Shaurya">Shaurya</h1>
+</header>
+
+<style>
+.mq{overflow:hidden;background:var(--red);color:var(--cream);padding:18px 0;white-space:nowrap}
+.mq .tr{display:inline-flex;align-items:center;gap:34px;will-change:transform}
+.mq .tr span{font:500 clamp(30px,4.2vw,56px)/1.1 var(--serif);letter-spacing:-.05em}
+.mq .tr span.sc{font:400 clamp(40px,5.4vw,74px)/1 var(--script);letter-spacing:0}
+.mq .tr svg{width:16px;flex:none}
+</style>
+<div class="mq" aria-hidden="true"><div class="tr" id="mq1"></div></div>
+
+<style>
+#about{padding:clamp(90px,12vw,170px) 0 clamp(80px,10vw,140px);background:var(--cream);position:relative}
+#about .g{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(40px,7vw,110px);align-items:center}
+#about .tag{color:var(--red)}
+#about h2{margin:18px 0 28px;color:var(--red);font-size:clamp(58px,8.2vw,124px);line-height:.88}
+#about h2 .sc{font-size:1.18em;letter-spacing:0;margin-left:-.12em;position:relative;top:.08em}
+#about p{max-width:56ch;color:var(--deep);margin:0 0 16px;font-size:16.5px}
+#about p.lead{font:italic 500 clamp(20px,2vw,25px)/1.45 var(--serif);color:var(--ink);letter-spacing:-.01em}
+#about .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+#about .ph{position:relative;width:min(100%,420px);justify-self:center}
+#about .ph .fr{position:relative;border:1px solid var(--red);padding:10px;background:var(--paper)}
+#about .ph .im{overflow:hidden;aspect-ratio:3/4}
+#about .ph img{width:100%;height:118%;object-fit:cover;object-position:50% 25%}
+#about .ph .bk{position:absolute;inset:0;transform:translate(18px,18px);border:1px solid var(--red);z-index:-1}
+#about .seal{position:absolute;left:-52px;bottom:-40px;width:132px;height:132px;z-index:2}
+#about .seal svg{width:100%;height:100%;animation:spin 20s linear infinite}
+#about .seal b{position:absolute;inset:0;display:grid;place-items:center;font:400 44px/1 var(--script);color:var(--cream)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:880px){#about .g{grid-template-columns:1fr}#about .ph{order:-1;width:min(80%,380px)}#about .seal{left:-24px}}
+</style>
+<section id="about">
+  <div class="wrap g">
+    <div>
+      <div class="tag">I don't do templates</div>
+      <h2 class="dd"><span class="ln"><span>Where Design</span></span><span class="ln"><span>Meets <span class="sc">Motion</span></span></span></h2>
+      <p class="lead">I'm Shaurya Pandey, a motion designer at TWO99, making films for MarkGrid, its AI marketing platform, and the brands around it.</p>
+      <p>In 1.5 years I've taken product screens, launches and big ideas and given them timing, weight and feeling: UI motion and product explainers, event films for GITEX Dubai and Web Summit Lisbon, AI-led brand films and campaign key visuals.</p>
+      <p>I build the motion myself, beat by beat. AI is a brush I pick up when it makes the work better, never a shortcut.</p>
+      <div class="acts"><a class="pill mag" href="#films">See the films</a><a class="pill mag" href="#contact" style="background:transparent;color:var(--red);box-shadow:inset 0 0 0 1px var(--red)">Work with me</a></div>
+    </div>
+    <div class="ph" id="aboutPh">
+      <div class="bk"></div>
+      <div class="fr"><div class="im"><img src="m/red.jpg" alt="Shaurya Pandey in a red t-shirt"></div></div>
+      <div class="seal"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><circle cx="60" cy="60" r="59" fill="#c41a2c"/><text font-family="Inter,sans-serif" font-size="9" font-weight="500" letter-spacing="3.2" fill="#f4ede3"><textPath href="#cp">MOTION DESIGNER · 1.5 YEARS · NOIDA ·</textPath></text></svg><b>S</b></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#stats{background:var(--cream);border-top:1px solid rgba(196,26,44,.3);border-bottom:1px solid rgba(196,26,44,.3)}
+#stats .g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#stats .it{padding:clamp(28px,4vw,52px) 12px;text-align:center;position:relative}
+#stats .it+.it{border-left:1px solid rgba(196,26,44,.3)}
+#stats b{display:block;font:500 clamp(54px,7vw,104px)/1 var(--serif);letter-spacing:-.06em;color:var(--red)}
+#stats span{display:block;font:400 clamp(26px,2.6vw,36px)/1.1 var(--script);color:var(--ink);margin-top:4px}
+@media(max-width:700px){#stats .g{grid-template-columns:repeat(2,minmax(0,1fr))}#stats .it:nth-child(3){border-left:0}#stats .it:nth-child(n+3){border-top:1px solid rgba(196,26,44,.3)}}
+</style>
+<section id="stats" aria-label="In numbers"><div class="wrap g">
+  <div class="it"><b data-n="1.5" data-d="1">0</b><span>years in motion</span></div>
+  <div class="it"><b data-n="11">0</b><span>films</span></div>
+  <div class="it"><b data-n="12">0</b><span>brands</span></div>
+  <div class="it"><b data-n="2">0</b><span>global stages</span></div>
+</div></section>
+
+<style>
+#do{position:relative;background:var(--red);color:var(--cream);overflow:hidden;padding:clamp(110px,14vw,200px) 0 clamp(80px,10vw,140px)}
+#do .c{position:relative;z-index:2;text-align:center}
+#do h2{margin:18px 0 0;font-size:clamp(64px,10vw,150px);line-height:.86}
+#do h2 .sc{display:block;font-size:1.15em;letter-spacing:0;line-height:.75;margin-top:-.04em}
+#do .c p{max-width:44ch;margin:34px auto 30px;font-size:16.5px;color:#f9dfe0}
+.pol{position:absolute;width:clamp(130px,15vw,210px);background:var(--paper);padding:9px 9px 34px;box-shadow:0 26px 50px -18px rgba(40,0,6,.55);z-index:1;cursor:grab;touch-action:none;user-select:none}
+.pol:active{cursor:grabbing}
+.pol video,.pol img{width:100%;aspect-ratio:4/5;object-fit:cover;pointer-events:none;background:#222}
+.pol span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 24px/1 var(--script);color:var(--ink)}
+.pol.p1{left:4%;top:8%;--r:-8deg}.pol.p2{right:5%;top:10%;--r:7deg}.pol.p3{left:9%;top:34%;--r:6deg}.pol.p4{right:9%;top:36%;--r:-6deg}
+.pol{transform:rotate(var(--r))}
+#do .svc{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(244,237,227,.3);border:1px solid rgba(244,237,227,.3);margin-top:clamp(90px,12vw,160px)}
+#do .svc div{background:var(--red);padding:30px 24px 34px;transition:background .5s,color .5s}
+#do .svc div:hover{background:var(--cream);color:var(--red)}
+#do .svc em{font:400 40px/1 var(--script);font-style:normal}
+#do .svc b{display:block;margin:10px 0 8px;font:500 clamp(24px,2.3vw,32px)/1.05 var(--serif);letter-spacing:-.04em}
+#do .svc p{margin:0;font-size:15px;opacity:.88}
+@media(max-width:980px){#do .svc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.pol{width:34vw}.pol.p1{top:2%;left:-4%}.pol.p2{top:2%;right:-4%}.pol.p3,.pol.p4{display:none}#do{padding-top:46vw}#do .svc{grid-template-columns:1fr}}
+</style>
+<section id="do">
+  <div class="pol p1" data-v="ai_navratri"><video muted loop playsinline autoplay preload="metadata" src="m/ai_navratri_p.mp4"></video><span>festive film</span></div>
+  <div class="pol p2" data-v="mg2"><video muted loop playsinline autoplay preload="metadata" src="m/mg2_p.mp4"></video><span>GITEX</span></div>
+  <div class="pol p3" data-v="ai_chhaprauli"><video muted loop playsinline autoplay preload="metadata" src="m/ai_chhaprauli_p.mp4"></video><span>Chhaprauli</span></div>
+  <div class="pol p4" data-v="mg4"><video muted loop playsinline autoplay preload="metadata" src="m/mg4_p.mp4"></video><span>MarkGrid</span></div>
+  <div class="wrap">
+    <div class="c">
+      <div class="tag">[ What I do ]</div>
+      <h2 class="dd"><span class="ln"><span>Elevating</span></span><span class="ln"><span>Ideas into</span></span><span class="sc" id="doSc">Motion</span></h2>
+      <p>Every frame has a job. I find the beat, the weight and the pause that makes people stop scrolling and feel something.</p>
+      <a class="pill cr mag" href="#films">Watch the work</a>
+    </div>
+    <div class="svc">
+      <div><em>i.</em><b>Motion graphics</b><p>Product explainers and feature films that make software feel alive, like the MarkGrid series.</p></div>
+      <div><em>ii.</em><b>Event films</b><p>Teasers, booth invites and recaps for global stages, from GITEX Dubai to Web Summit Lisbon.</p></div>
+      <div><em>iii.</em><b>AI brand films</b><p>Cinematic AI-led films with real direction behind them, like FLITE's Navratri film.</p></div>
+      <div><em>iv.</em><b>Key visuals</b><p>Scroll-stopping statics for TWO99 and MarkGrid, designed to be animated next.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#films{background:var(--cream);position:relative;overflow:hidden}
+#films .hd{padding:clamp(100px,12vw,160px) 0 clamp(30px,4vw,50px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+#films .tag{color:var(--red)}
+#films h2{margin:14px 0 0;color:var(--red);font-size:clamp(64px,10vw,150px);line-height:.86}
+#films h2 .sc{font-size:1.15em;letter-spacing:0}
+#films .hd p{margin:0;max-width:30ch;color:var(--deep);font:italic 500 19px/1.45 var(--serif)}
+#pin{position:relative}
+#track{display:flex;gap:clamp(30px,4vw,60px);align-items:flex-end;padding:10px clamp(18px,6vw,90px) clamp(80px,9vw,120px);width:max-content}
+.fm{all:unset;flex:none;display:block;cursor:pointer;position:relative}
+.fm .md{position:relative;overflow:hidden;background:var(--ink);height:clamp(300px,56vh,560px);aspect-ratio:var(--ar);clip-path:inset(0);transition:clip-path .8s cubic-bezier(.2,.8,.2,1)}
+.fm:hover .md{clip-path:inset(10px)}
+.fm .md img,.fm .md video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fm .md img{transition:transform 1.2s cubic-bezier(.2,.8,.2,1);transform:scale(1.06)}
+.fm .md video{opacity:0;transition:opacity .5s}
+.fm.pl .md video{opacity:1}
+.fm:hover .md img{transform:scale(1.14)}
+.fm .no{position:absolute;top:-.55em;left:-.18em;z-index:2;font:400 clamp(70px,7vw,104px)/1 var(--script);color:var(--red);pointer-events:none}
+.fm .cp{display:flex;flex-direction:column;gap:6px;margin-top:16px;border-top:1px solid rgba(196,26,44,.4);padding-top:12px;max-width:100%}
+.fm .cp b{font:500 clamp(19px,1.6vw,24px)/1.15 var(--serif);letter-spacing:-.03em;max-width:24ch}
+.fm .cp span{font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+#films .bar{position:absolute;bottom:40px;left:clamp(18px,6vw,90px);right:clamp(18px,6vw,90px);height:1px;background:rgba(196,26,44,.25)}#films .bar i{display:block;height:100%;width:0;background:var(--red)}
+@media(max-width:899px){#track{width:auto;flex-direction:column;align-items:stretch;gap:64px}.fm .md{height:auto;width:100%;max-height:80svh}.fm[data-v="1"] .md{width:min(100%,420px)}#films .bar{display:none}}
+</style>
+<section id="films">
+  <div class="wrap hd"><div><div class="tag">The work · 2025 – 2026</div><h2 class="dd"><span class="ln"><span>Selected</span></span><span class="ln"><span class="sc">Films</span></span></h2></div><p>Eleven pieces. Hover to bring one to life, click to watch it with sound.</p></div>
+  <div id="pin"><div id="track"></div><div class="bar"><i id="bar"></i></div></div>
+</section>
+
+<style>
+#stills{background:var(--red);color:var(--cream);padding:clamp(100px,12vw,160px) 0 clamp(70px,8vw,110px);overflow:hidden}
+#stills .hd{text-align:center}
+#stills h2{margin:14px 0 0;font-size:clamp(60px,9vw,136px);line-height:.88}
+#stills h2 .sc{font-size:1.15em;letter-spacing:0}
+#stills .hd p{margin:22px auto 0;max-width:42ch;color:#f9dfe0}
+#board{position:relative;height:clamp(780px,66vw,920px);margin-top:40px}
+#board .pol{position:absolute;width:clamp(170px,18vw,240px);z-index:auto}
+#board .pol img{aspect-ratio:4/5}
+@media(max-width:760px){#board{height:auto;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px clamp(18px,4vw,44px) 50px;margin-inline:calc(-1*clamp(18px,4vw,44px))}#board .pol{position:relative;left:auto!important;top:auto!important;flex:none;width:68vw;scroll-snap-align:center;touch-action:auto;transform:rotate(var(--r))}}
+</style>
+<section id="stills">
+  <div class="wrap">
+    <div class="hd"><div class="tag">[ Before it moves ]</div><h2 class="dd"><span class="ln"><span>Still frames,</span></span><span class="ln"><span>loud <span class="sc">ideas</span></span></span></h2><p>Key visuals made to stop the scroll. Throw the prints around, tap one to see it in full.</p></div>
+    <div id="board"></div>
+  </div>
+</section>
+
+<style>
+#brands{background:var(--cream);padding:clamp(100px,12vw,160px) 0 clamp(80px,10vw,130px);overflow:hidden}
+#brands .hd{text-align:center}
+#brands .tag{color:var(--red)}
+#brands h2{margin:14px 0 0;color:var(--red);font-size:clamp(56px,8vw,120px);line-height:.9}
+#brands h2 .sc{font-size:1.15em;letter-spacing:0}
+.bm{white-space:nowrap;margin-top:clamp(40px,5vw,70px);border-block:1px solid rgba(196,26,44,.35);padding:14px 0}
+.bm+.bm{margin-top:-1px}
+.bm .tr{display:inline-flex;align-items:center;gap:clamp(26px,3vw,46px);will-change:transform}
+.bm span{font:500 clamp(44px,6.4vw,96px)/1.1 var(--serif);letter-spacing:-.06em;color:var(--ink);transition:color .3s}
+.bm span.sc{font:400 clamp(56px,7.6vw,116px)/1 var(--script);letter-spacing:0;color:var(--red)}
+.bm span:hover{color:var(--red)}
+.bm i{width:12px;height:12px;border-radius:50%;background:var(--red);flex:none}
+#brands .ev{text-align:center;margin-top:44px;font:italic 500 clamp(18px,1.8vw,22px) var(--serif);color:var(--deep)}
+#brands .ev b{font-style:normal}
+</style>
+<section id="brands">
+  <div class="wrap hd"><div class="tag">Brands I've worked with</div><h2 class="dd"><span class="ln"><span>Trusted by</span></span><span class="ln"><span>bold <span class="sc">brands</span></span></span></h2></div>
+  <div class="bm" aria-hidden="true"><div class="tr" id="bm1"></div></div>
+  <div class="bm" aria-hidden="true"><div class="tr" id="bm2"></div></div>
+  <p class="wrap ev">On stage at <b>GITEX Global Dubai</b> and <b>Web Summit Lisbon</b></p>
+  <p class="wrap" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" id="bList"></p>
+</section>
+
+<style>
+#contact{background:var(--red);color:var(--cream);padding:clamp(110px,13vw,180px) 0 0;position:relative;overflow:hidden}
+#contact .c{text-align:center;position:relative;z-index:2}
+#contact h2{margin:16px 0 0;font-size:clamp(64px,10vw,150px);line-height:.86}
+#contact h2 .sc{display:block;font-size:1.3em;letter-spacing:0;line-height:.75}
+#contact .ph{display:block;margin:54px auto 0;width:max-content;max-width:100%;text-decoration:none;font:500 clamp(40px,7vw,104px)/1 var(--serif);letter-spacing:-.06em;position:relative}
+#contact .ph::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:var(--cream);transform:scaleX(0);transform-origin:right;transition:transform .6s cubic-bezier(.7,0,.2,1)}
+#contact .ph:hover::after{transform:scaleX(1);transform-origin:left}
+#contact .row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+#contact .em{margin-top:30px;font:italic 500 clamp(18px,2vw,24px) var(--serif);overflow-wrap:anywhere}
+#contact .em a{text-decoration:none;border-bottom:1px solid rgba(244,237,227,.5)}
+#contact .big{font:400 clamp(170px,30vw,480px)/1 var(--script);text-align:center;white-space:nowrap;margin-top:40px;margin-bottom:-.32em;color:var(--cream)}
+#contact footer{position:relative;z-index:3;background:var(--ink);color:var(--cream)}
+#contact footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:20px;font:500 11px var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#contact footer a{text-decoration:none}
+</style>
+<section id="contact">
+  <div class="wrap c">
+    <div class="tag">[ Open for projects ]</div>
+    <h2 class="dd"><span class="ln"><span>Let's make it</span></span><span class="sc" id="ctSc">Move</span></h2>
+    <a class="ph" href="tel:+919335383723" id="ph">+91 93353 83723</a>
+    <div class="row"><a class="pill cr mag" href="https://wa.me/919335383723">WhatsApp me</a><button class="pill ol mag" type="button" data-copy="+91 93353 83723">Copy number</button><button class="pill ol mag" type="button" data-copy="shauryapandey8675@gmail.com">Copy email</button></div>
+    <div class="em"><a href="mailto:shauryapandey8675@gmail.com">shauryapandey8675@gmail.com</a></div>
+  </div>
+  <div class="big" id="bigName" aria-hidden="true">Shaurya</div>
+  <footer><div class="wrap"><span>© 2026 Shaurya Pandey</span><span>Motion designer · Noida, India</span><a href="#top">Back to top ↑</a></div></footer>
+</section>
+
+<style>
+#lb{position:fixed;inset:0;z-index:95;background:rgba(28,13,13,.96);display:none;place-items:center;padding:clamp(12px,4vw,50px)}
+#lb.op{display:grid}
+#lb .bx{display:flex;flex-direction:column;align-items:center;gap:16px;max-width:min(1120px,100%)}
+#lb video,#lb img{max-width:100%;max-height:calc(100svh - 170px);background:#000;border:8px solid var(--cream)}
+#lb .t{text-align:center;color:var(--cream)}
+#lb .t b{display:block;font:500 26px/1.2 var(--serif);letter-spacing:-.03em}
+#lb .t span{font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#f3a3ab}
+#lb .x,#lb .pv,#lb .nx{position:absolute;width:52px;height:52px;border-radius:50%;background:var(--red);color:var(--cream);font-size:20px}
+#lb .x{top:16px;right:16px}#lb .pv,#lb .nx{top:50%;margin-top:-26px}#lb .pv{left:16px}#lb .nx{right:16px}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Viewer"><button class="x" id="lbX" aria-label="Close">×</button><button class="pv" id="lbP" aria-label="Previous">←</button><button class="nx" id="lbN" aria-label="Next">→</button><div class="bx" id="lbB"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const films=[
+ {id:'mg2',t:'What happens when GITEX exhibitors look themselves up on AI?',c:'MarkGrid × GITEX',ar:'9/16'},
+ {id:'ai_dubai',t:"Isn't enough",c:'MarkGrid · Dubai launch',ar:'16/9'},
+ {id:'ai_navratri',t:'Comfort in every step',c:'FLITE · Navratri',ar:'9/16'},
+ {id:'ev2',t:'GITEX Global Dubai — the recap',c:'MarkGrid × GITEX',ar:'16/9'},
+ {id:'mg3',t:'Neuromarketing, explained',c:'MarkGrid',ar:'9/16'},
+ {id:'ai_chhaprauli',t:'Ghar aaiye — a film for Chhaprauli',c:'Hindi AI short',ar:'9/16'},
+ {id:'ev3',t:'Come find the booth',c:'MarkGrid × Web Summit',ar:'16/9'},
+ {id:'mg1',t:'The operating system for modern marketing',c:'MarkGrid · SEO',ar:'9/16'},
+ {id:'ev4',t:'Four days in Lisbon',c:'MarkGrid × Web Summit',ar:'9/16'},
+ {id:'mg4',t:'Influencer marketing, no surprises',c:'MarkGrid',ar:'9/16'},
+ {id:'ev1',t:'Grab your Frappuccino',c:'App motion concept',ar:'16/9'}
+];
+const stills=[['s_dubai4','Viral'],['s_dubai3dec','Yas Marina'],['s_hollywood','Hollywood'],['s_gta','Cheat codes'],['s_dubai3rd','Dubai sale'],['s_lumora','Lumora'],['s_screenshot','17 years'],['s_kartik','Matcha?'],['s_dl54','Punster'],['s_victory','Dussehra']];
+const brands=['TWO99','MarkGrid','FLITE','Amul','Taruni','Libas','Caesarstone','Roshan','COOPR','Bahamas','Hack Daily','Pernod Ricard'];
+const reel=[['mg2_p','GITEX — the AI lookup'],['ai_navratri_p','FLITE · Navratri'],['ev2_p','GITEX Dubai recap'],['ai_chhaprauli_p','Ghar aaiye'],['mg3_p','Neuromarketing, explained']];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover)').matches;
+const dot='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0l2.6 8.4L24 12l-9.4 3.6L12 24l-2.6-8.4L0 12l9.4-3.6z"/></svg>';
+
+// marquee
+const mqI=['Motion graphics','Event films','AI brand films','Key visuals','UI motion','Brand films'];
+$('#mq1').innerHTML=[...mqI,...mqI,...mqI].map((t,i)=>`<span class="${i%2?'sc':''}">${t}</span>${dot}`).join('');
+
+// brands
+const half=Math.ceil(brands.length/2);
+const row=a=>[...a,...a,...a].map((b,i)=>`<span class="${i%2?'sc':''}">${b}</span><i></i>`).join('');
+$('#bm1').innerHTML=row(brands.slice(0,half));$('#bm2').innerHTML=row(brands.slice(half));
+$('#bList').textContent='Brands: '+brands.join(', ');
+
+// hero reel
+const rl=$('#reel');rl.innerHTML=reel.map(([v],i)=>`<video muted playsinline loop preload="${i?'none':'auto'}" data-src="m/${v}.mp4"></video>`).join('');
+$('#dots').innerHTML=reel.map(()=>'<i></i>').join('');
+const rv=$$('#reel video'),rd=$$('#dots i');let ri=-1;
+const nextReel=()=>{const p=ri;ri=(ri+1)%rv.length;const v=rv[ri];if(!v.src)v.src=v.dataset.src;v.currentTime=0;v.play().catch(()=>{});v.classList.add('on');if(p>=0){rv[p].classList.remove('on');setTimeout(()=>rv[p].pause(),1200)}rd.forEach((d,i)=>{d.classList.remove('on');void d.offsetWidth;if(i===ri)d.classList.add('on')});$('#nowT').textContent=reel[ri][1];const n=rv[(ri+1)%rv.length];if(!n.src){n.src=n.dataset.src;n.preload='auto'}};
+nextReel();setInterval(nextReel,4200);
+
+// films
+$('#track').innerHTML=films.map((f,i)=>`<button class="fm" data-i="${i}" data-v="${f.ar==='9/16'?1:0}" style="--ar:${f.ar}" aria-label="Play ${f.t}"><span class="no">${i+1}</span><div class="md"><img src="m/${f.id}.jpg" alt="" loading="lazy"><video data-src="m/${f.id}_p.mp4" muted loop playsinline preload="none"></video></div><div class="cp"><b></b><span></span></div></button>`).join('');
+$$('.fm').forEach((c,i)=>{c.querySelector('.cp b').textContent=films[i].t;c.querySelector('.cp span').textContent=films[i].c;c.style.maxWidth=films[i].ar==='16/9'?'':'min(100%,calc(clamp(300px,56vh,560px)*9/16 + 120px))'});
+$$('.fm .cp').forEach((cp,i)=>{if(films[i].ar==='9/16')cp.style.width='calc(clamp(300px,56vh,560px)*9/16)'});
+
+// stills board
+const pos=[[2,2,-7],[21,6,5],[40,0,-3],[59,5,6],[78,1,-5],[6,50,5],[25,55,-6],[44,48,3],[63,54,-4],[81,49,7]];
+$('#board').innerHTML=stills.map(([f,c],i)=>`<div class="pol" data-i="${i}" style="left:${pos[i][0]}%;top:${pos[i][1]}%;--r:${pos[i][2]}deg" tabindex="0" role="button" aria-label="Open ${c}"><img src="m/${f}.jpg" alt="${c} key visual" loading="lazy"><span>${c}</span></div>`).join('');
+
+// previews
+const play=(c,on)=>{const v=c.querySelector('video');if(on){if(!v.src)v.src=v.dataset.src;v.play().then(()=>c.classList.add('pl')).catch(()=>{})}else{v.pause();c.classList.remove('pl')}};
+if(fine)$$('.fm').forEach(c=>{c.addEventListener('mouseenter',()=>play(c,true));c.addEventListener('mouseleave',()=>play(c,false))});
+else{const io=new IntersectionObserver(es=>es.forEach(e=>play(e.target,e.isIntersecting&&e.intersectionRatio>.6)),{threshold:[0,.6]});$$('.fm').forEach(c=>io.observe(c))}
+
+// lightbox
+let L=[],I=0;const lb=$('#lb'),bx=$('#lbB');
+const show=()=>{const it=L[I];bx.innerHTML=(it.v?`<video src="m/${it.id}.mp4" poster="m/${it.id}.jpg" controls autoplay playsinline></video>`:`<img src="m/${it.id}.jpg" alt="">`)+'<div class="t"><span></span><b></b></div>';bx.querySelector('.t span').textContent=it.c;bx.querySelector('.t b').textContent=it.t};
+const open=(l,i)=>{L=l;I=i;show();lb.classList.add('op');document.documentElement.style.overflow='hidden';lenis&&lenis.stop();$('#lbX').focus()};
+const close=()=>{lb.classList.remove('op');bx.innerHTML='';document.documentElement.style.overflow='';lenis&&lenis.start()};
+const step=d=>{I=(I+d+L.length)%L.length;show()};
+$('#lbX').onclick=close;$('#lbN').onclick=()=>step(1);$('#lbP').onclick=()=>step(-1);
+lb.addEventListener('click',e=>{if(e.target===lb)close()});
+addEventListener('keydown',e=>{if(!lb.classList.contains('op'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+const FL=films.map(f=>({id:f.id,t:f.t,c:f.c,v:1})),SL=stills.map(([f,c])=>({id:f,t:c,c:'Key visual'}));
+$$('.fm').forEach(c=>c.addEventListener('click',()=>open(FL,+c.dataset.i)));
+
+// draggable polaroids (both sections)
+let z=10;
+const drag=(el,box,onTap)=>{let sx,sy,ox,oy,mv=false,dr=false;const ok=()=>matchMedia('(min-width:761px)').matches;
+ el.addEventListener('pointerdown',e=>{if(!ok())return;dr=true;mv=false;el.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;ox=el.offsetLeft;oy=el.offsetTop;el.style.zIndex=++z;el.style.right='auto';el.style.bottom='auto';el.style.left=ox+'px';el.style.top=oy+'px';window.gsap&&gsap.to(el,{scale:1.08,duration:.3})});
+ el.addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>5)mv=true;const b=box();el.style.left=Math.max(-60,Math.min(b.clientWidth-el.offsetWidth+60,ox+dx))+'px';el.style.top=Math.max(-40,Math.min(b.clientHeight-el.offsetHeight+20,oy+dy))+'px';window.gsap&&gsap.to(el,{rotation:Math.max(-16,Math.min(16,(e.movementX||0)*.9)),duration:.4})});
+ const up=()=>{if(!dr)return;dr=false;window.gsap&&gsap.to(el,{scale:1,duration:.8,ease:'elastic.out(1,.45)'})};
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ el.addEventListener('click',()=>{if(!mv)onTap()});
+ el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();onTap()}});
+};
+$$('#board .pol').forEach(el=>drag(el,()=>$('#board'),()=>open(SL,+el.dataset.i)));
+$$('#do .pol').forEach(el=>{const fi=films.findIndex(f=>f.id===el.dataset.v);el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label','Play '+films[fi].t);drag(el,()=>$('#do'),()=>open(FL,fi))});
+
+// copy
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied'}catch{b.textContent=b.dataset.copy}setTimeout(()=>b.textContent=t,2200)}));
+
+// nav + menu
+const nav=$('#nav');const onS=()=>nav.classList.toggle('on',scrollY>innerHeight*.8);addEventListener('scroll',onS,{passive:true});onS();
+const menu=$('#menu');
+$('#mb').onclick=()=>{menu.classList.add('op');$$('#menu a.m span').forEach((s,i)=>s.style.transitionDelay=(.25+i*.07)+'s');lenis&&lenis.stop();$('#mx').focus()};
+const mClose=()=>{$$('#menu a.m span').forEach(s=>s.style.transitionDelay='0s');menu.classList.remove('op');lenis&&lenis.start()};
+$('#mx').onclick=mClose;$$('#menu a').forEach(a=>a.addEventListener('click',mClose));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('op'))mClose()});
+
+// cursor
+if(fine&&!rm){const cu=$('#cur');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY});(function t(){cx+=(x-cx)*.18;cy+=(y-cy)*.18;cu.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(t)})();
+ document.addEventListener('pointerover',e=>{const c=e.target.closest('.fm,.pol');cu.classList.toggle('big',!!c);cu.classList.toggle('cream',!!e.target.closest('#do,#stills,#contact,#menu,#top'));cu.querySelector('span').textContent=c&&c.closest('#board')?'Drag':(c&&c.closest('#do')?'Drag · Play':'Play')})}else $('#cur').remove();
+
+// hero letters
+$('#heroName').innerHTML=[...'Shaurya'].map(c=>`<span class="ch">${c}</span>`).join('');
+
+// magnetic
+if(fine&&!rm)$$('.mag').forEach(m=>{m.addEventListener('pointermove',e=>{const r=m.getBoundingClientRect();m.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});m.addEventListener('pointerleave',()=>m.style.transform='')});
+
+let lenis=null;
+const counters=()=>$$('#stats b').forEach(b=>{const n=+b.dataset.n,d=+(b.dataset.d||0);if(!window.gsap||rm){b.textContent=n.toFixed(d);return}const o={v:0};gsap.to(o,{v:n,duration:2.2,ease:'power3.out',scrollTrigger:{trigger:b,start:'top 90%'},onUpdate:()=>b.textContent=o.v.toFixed(d)})});
+const intro=$('#intro');
+
+if(!window.gsap||rm){intro.remove();counters()}
+else{
+ gsap.registerPlugin(ScrollTrigger);
+ if(window.Lenis){lenis=new Lenis({lerp:.09});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=a.getAttribute('href');if(t.length>1&&$(t)){e.preventDefault();setTimeout(()=>lenis.scrollTo(t,{offset:0,duration:1.6}),menu.classList.contains('op')?400:0)}}));lenis.stop()}
+
+ // intro: script writes itself, real load progress, red curtain lifts
+ const T=$('#introT');T.style.strokeDasharray='1600';T.style.strokeDashoffset='1600';
+ gsap.to(T,{strokeDashoffset:0,duration:2.4,ease:'power2.inOut'});
+ gsap.to(T,{fill:'#f4ede3',duration:.8,delay:1.9});
+ const need=[$('#hImg'),document.fonts?document.fonts.ready:null].filter(Boolean);let got=0;const tot=need.length,sh={v:0};
+ need.forEach(n=>{if(n instanceof Promise)n.then(()=>got++);else n.complete?got++:(n.onload=n.onerror=()=>got++)});setTimeout(()=>got=tot,6000);
+ let fired=false;const t0=performance.now();const tick=()=>{const tg=Math.min(100,got/tot*100,(performance.now()-t0)/26);sh.v=Math.min(tg,sh.v+1.4);$('#pct').textContent=Math.round(sh.v);if(sh.v>=100&&!fired){fired=true;setTimeout(out,200)}else if(!fired)requestAnimationFrame(tick)};requestAnimationFrame(tick);
+ function out(){const tl=gsap.timeline({onComplete:()=>{intro.remove();lenis&&lenis.start()}});
+  tl.to('#intro svg,#intro .ft',{y:-40,opacity:0,duration:.6,ease:'power2.in'})
+   .to(intro,{clipPath:'inset(0 0 100% 0)',duration:1.3,ease:'expo.inOut'},'-=.1')
+   .from('#top .pn.a',{clipPath:'inset(100% 0 0 0)',duration:1.5,ease:'expo.inOut'},'<.1')
+   .from('#top .pn.b',{clipPath:'inset(0 0 100% 0)',duration:1.5,ease:'expo.inOut'},'<.12')
+   .from('#hImg',{scale:1.35,duration:2.2,ease:'expo.out'},'<.3')
+   .from('#heroName .ch',{yPercent:120,rotate:8,opacity:0,stagger:.07,duration:1.5,ease:'expo.out'},'<.1')
+   .from('#top .say .ln>span',{yPercent:110,stagger:.08,duration:1.1,ease:'expo.out'},'<.3')
+   .from('#top .now,#top .loc,#nav',{y:20,opacity:0,stagger:.1,duration:1,ease:'power3.out'},'<.1');}
+
+ // hero scroll: panels part, name rises
+ const ht={trigger:'#top',start:'top top',end:'bottom top',scrub:true};
+ gsap.to('#hImg',{yPercent:12,scale:1.08,ease:'none',scrollTrigger:ht});
+ gsap.to('#top .pn.a',{xPercent:-8,ease:'none',scrollTrigger:ht});
+ gsap.to('#top .pn.b',{xPercent:8,ease:'none',scrollTrigger:ht});
+ gsap.to('#heroName',{yPercent:-40,scale:.92,ease:'none',scrollTrigger:ht});
+ if(fine){const hx=gsap.quickTo('#heroName','x',{duration:1.2,ease:'power3'});$('#top').addEventListener('pointermove',e=>hx((e.clientX/innerWidth-.5)*-40))}
+
+ // marquee with scroll velocity
+ const loop=gsap.to('#mq1',{xPercent:-33.333,duration:28,ease:'none',repeat:-1});
+ const vel=(tw,tr)=>ScrollTrigger.create({trigger:tr,start:'top bottom',end:'bottom top',onUpdate:s=>{const v=s.getVelocity()/350;gsap.to(tw,{timeScale:(s.direction<0?-1:1)*(1+Math.min(5,Math.abs(v))),duration:.3,overwrite:true});gsap.to(tw,{timeScale:1,duration:1.4,delay:.3})}});
+ vel(loop,'.mq');
+ const b1=gsap.to('#bm1',{xPercent:-33.333,duration:30,ease:'none',repeat:-1}),b2=gsap.fromTo('#bm2',{xPercent:-33.333},{xPercent:0,duration:30,ease:'none',repeat:-1});
+ vel(b1,'#brands');vel(b2,'#brands');
+ $$('.bm').forEach((m,i)=>{const tw=i?b2:b1;m.addEventListener('mouseenter',()=>gsap.to(tw,{timeScale:.15,duration:.6}));m.addEventListener('mouseleave',()=>gsap.to(tw,{timeScale:1,duration:.6}))});
+
+ // reveals
+ $$('section .ln>span').forEach(s=>gsap.from(s,{yPercent:115,duration:1.3,ease:'expo.out',scrollTrigger:{trigger:s.parentNode,start:'top 88%'}}));
+ ['#doSc','#ctSc','#films h2 .sc','#about h2 .sc','#stills h2 .sc','#brands h2 .sc'].forEach(s=>{const el=$(s);if(el)gsap.from(el,{clipPath:'inset(-20% 100% -20% 0)',duration:1.9,ease:'power2.inOut',scrollTrigger:{trigger:el,start:'top 86%'}})});
+ $$('section .tag').forEach(t=>gsap.from(t,{opacity:0,y:14,duration:.9,ease:'power3.out',scrollTrigger:{trigger:t,start:'top 92%'}}));
+ gsap.from('#about p,#about .acts',{y:30,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'#about',start:'top 65%'}});
+ gsap.from('#aboutPh .fr',{clipPath:'inset(100% 0 0 0)',duration:1.6,ease:'expo.inOut',scrollTrigger:{trigger:'#aboutPh',start:'top 82%'}});
+ gsap.from('#aboutPh .bk',{x:-18,y:-18,opacity:0,duration:1.4,delay:.5,ease:'expo.out',scrollTrigger:{trigger:'#aboutPh',start:'top 82%'}});
+ gsap.from('#about .seal',{scale:0,rotate:-120,duration:1.3,delay:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:'#aboutPh',start:'top 82%'}});
+ gsap.to('#aboutPh img',{yPercent:-14,ease:'none',scrollTrigger:{trigger:'#about',start:'top bottom',end:'bottom top',scrub:true}});
+ counters();
+
+ // what I do: polaroids fly in then drift with scroll
+ const pol=$$('#do .pol');
+ gsap.from(pol,{y:(i)=>i<2?-260:260,x:(i)=>i%2?160:-160,rotation:(i)=>i%2?40:-40,opacity:0,stagger:.12,duration:1.6,ease:'expo.out',scrollTrigger:{trigger:'#do',start:'top 70%'}});
+ pol.forEach((p,i)=>gsap.to(p,{yPercent:i<2?-30:-60,ease:'none',scrollTrigger:{trigger:'#do',start:'top bottom',end:'bottom top',scrub:true}}));
+ gsap.from('#do .svc>div',{y:60,opacity:0,stagger:.1,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#do .svc',start:'top 85%'}});
+
+ // films: pinned sideways scroll on desktop
+ const mm=gsap.matchMedia();
+ mm.add('(min-width:900px)',()=>{const tr=$('#track');const dist=()=>tr.scrollWidth-innerWidth;
+  const tw=gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#pin',start:'top top',end:()=>'+='+dist(),pin:true,scrub:1,invalidateOnRefresh:true,anticipatePin:1,onUpdate:s=>{$('#bar').style.width=(s.progress*100)+'%';const v=Math.max(-3,Math.min(3,s.getVelocity()/600));gsap.to('.fm .md',{skewX:-v,duration:.4,overwrite:'auto'})}}});
+  $$('.fm').forEach(f=>{gsap.fromTo(f.querySelector('.md img'),{xPercent:-5},{xPercent:5,ease:'none',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left right',end:'right left',scrub:true}});
+   gsap.from(f.querySelector('.no'),{yPercent:60,opacity:0,duration:1,ease:'expo.out',scrollTrigger:{trigger:f,containerAnimation:tw,start:'left 85%'}})});
+ });
+ mm.add('(max-width:899px)',()=>{$$('.fm').forEach(f=>gsap.from(f,{y:80,opacity:0,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 90%'}}))});
+
+ // stills drop onto the board
+ ScrollTrigger.create({trigger:'#board',start:'top 75%',once:true,onEnter:()=>gsap.from('#board .pol',{y:-320,opacity:0,rotation:()=>gsap.utils.random(-40,40),stagger:.08,duration:1.3,ease:'bounce.out',clearProps:'opacity,transform'})});
+
+ gsap.from('#contact .ph,#contact .row,#contact .em',{y:40,opacity:0,stagger:.12,duration:1.1,ease:'expo.out',scrollTrigger:{trigger:'#contact .ph',start:'top 88%'}});
+ gsap.from('#bigName',{yPercent:60,ease:'none',scrollTrigger:{trigger:'#bigName',start:'top bottom',end:'bottom bottom',scrub:true}});
+ addEventListener('load',()=>ScrollTrigger.refresh());
+}
+}
+</script>
+</body>
+</html>
